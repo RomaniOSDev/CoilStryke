@@ -1,0 +1,6 @@
+framework module Pods_CoilStryke {
+  umbrella header "Pods-CoilStryke-umbrella.h"
+
+  export *
+  module * { export * }
+}
