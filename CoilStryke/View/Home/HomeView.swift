@@ -21,14 +21,14 @@ struct HomeView: View {
                     
                     VStack{
                         NavigationLink {
-                            //GamesView()
+                            GamesView()
                         } label: {
                             Image(.image)
                                 .resizable()
                                 .aspectRatio(contentMode: .fit)
                         }
                         NavigationLink {
-                            //AchievmentView()
+                            AchievementsView()
                         } label: {
                             Image(.image1)
                                 .resizable()
@@ -36,7 +36,7 @@ struct HomeView: View {
                                 .padding(.horizontal, 30)
                         }
                         NavigationLink {
-                            //SettingsView()
+                            SettingsView()
                         } label: {
                             Image(.image2)
                                 .resizable()

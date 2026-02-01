@@ -30,9 +30,7 @@ struct GamesView: View {
                 
                 TabView(selection: $tagTabView) {
                     NavigationLink {
-                        Text("Game 1")
-                            .foregroundStyle(.white)
-                            .font(.largeTitle)
+                        FruitCatchGameView()
                     } label: {
                         Image(.coilDuoButton)
                             .resizable()
@@ -41,9 +39,7 @@ struct GamesView: View {
                     .tag(0)
                     
                     NavigationLink {
-                        Text("Game 2")
-                            .foregroundStyle(.white)
-                            .font(.largeTitle)
+                        SelectQuizLevelView()
                     } label: {
                         Image(.coilQuiz)
                             .resizable()
@@ -52,9 +48,7 @@ struct GamesView: View {
                     .tag(1)
                     
                     NavigationLink {
-                        Text("Game 3")
-                            .foregroundStyle(.white)
-                            .font(.largeTitle)
+                        ChooseLevelMatchView()
                     } label: {
                         Image(.coilCathButton)
                             .resizable()
