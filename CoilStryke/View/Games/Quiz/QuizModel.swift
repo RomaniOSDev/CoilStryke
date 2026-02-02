@@ -21,6 +21,14 @@ enum QuizLevel: Int, CaseIterable, Identifiable {
         case .hard: return "Level 3 – Hard"
         }
     }
+    
+    var image: ImageResource {
+        switch self {
+        case .easy: return .easyLabel
+        case .medium: return .mediumLabel
+        case .hard: return .hardLabel
+        }
+    }
 }
 
 struct QuizQuestion: Identifiable {

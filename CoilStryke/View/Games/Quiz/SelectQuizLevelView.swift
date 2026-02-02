@@ -24,9 +24,15 @@ struct SelectQuizLevelView: View {
                     .bold()
                     .multilineTextAlignment(.center)
                 
-                VStack(spacing: 16) {
-                    ForEach(QuizLevel.allCases) { level in
-                        levelButton(level)
+                VStack(spacing: 24) {
+                    HStack(spacing: 24) {
+                        levelButton(.easy)
+                        levelButton(.medium)
+                    }
+                    HStack {
+                        Spacer()
+                        levelButton(.hard)
+                        Spacer()
                     }
                 }
                 
@@ -34,12 +40,9 @@ struct SelectQuizLevelView: View {
                     NavigationLink {
                         QuizView(level: level, onMainPage: { dismiss() })
                     } label: {
-                        Text("Start quiz")
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(Color.accentColor)
-                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        Image(.continueBtn)
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
                     }
                     .padding(.top, 24)
                 } else {
@@ -60,19 +63,9 @@ struct SelectQuizLevelView: View {
         return Button {
             selectedLevel = level
         } label: {
-            HStack {
-                Text(level.title)
-                    .foregroundStyle(.white)
-                    .font(.headline)
-                
-                Spacer()
-            }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(isSelected ? Color.accentColor.opacity(0.9) : Color.black.opacity(0.5))
-            )
+            Image(level.image)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
         }
     }
 }

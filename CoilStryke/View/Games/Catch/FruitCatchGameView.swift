@@ -334,6 +334,9 @@ struct FruitCatchGameView: View {
     
     private func endGame() {
         isGameActive = false
+        if score >= 300 { AchievementsStore.shared.unlock("ach9") }
+        if score >= 200 { AchievementsStore.shared.unlock("ach8") }
+        if score >= 100 { AchievementsStore.shared.unlock("ach7") }
         fruits.removeAll()
         showGameOver = true
     }

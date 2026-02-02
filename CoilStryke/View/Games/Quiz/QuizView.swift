@@ -32,10 +32,34 @@ struct QuizView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 24) {
-                Text(level.title)
-                    .foregroundStyle(.white)
-                    .font(.title2)
-                    .bold()
+                //MARK: - Top bar
+                HStack {
+                    Button {
+                        dismiss()
+                        onMainPage?()
+                    } label: {
+                        Image(.homa)
+                            .resizable()
+                            .frame(width: 59, height: 50)
+                    }
+                    
+                    Spacer()
+                    
+                    Text("Question \(currentIndex + 1)/\(questions.count)")
+                        .foregroundStyle(.white)
+                        .font(.system(size: 28, weight: .heavy, design: .monospaced))
+                        .minimumScaleFactor(0.5)
+                        .padding(10)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 8)
+                                .stroke(Color.yellow, lineWidth: 3)
+                        }
+                    
+                    Spacer()
+                    
+                    Color.clear
+                        .frame(width: 44, height: 44)
+                }
                 
                 if showResult {
                     resultView
@@ -47,72 +71,71 @@ struct QuizView: View {
             }
             .padding()
         }
+        .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
     }
     
     private var quizContent: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Text("Question \(currentIndex + 1) of \(questions.count)")
-                .foregroundStyle(.white.opacity(0.8))
-                .font(.subheadline)
-            
-            Text(currentQuestion.text)
-                .foregroundStyle(.white)
-                .font(.title2)
-                .bold()
-                .multilineTextAlignment(.leading)
+            Spacer()
+            ZStack{
+                Image(.backForQuestion)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                
+                Text(currentQuestion.text)
+                    .foregroundStyle(.black)
+                    .font(.system(size: 28, weight: .heavy, design: .monospaced))
+                    .minimumScaleFactor(0.5)
+            }
             
             VStack(spacing: 12) {
                 ForEach(currentQuestion.options.indices, id: \.self) { index in
                     answerButton(for: index)
                 }
             }
-            
+            Spacer()
             Button(action: handleNext) {
-                Text(isLastQuestion ? "Finish" : "Next")
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(selectedAnswerIndex == nil ? .gray.opacity(0.6) : Color.accentColor)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                Image(.continueBtn)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
             }
             .disabled(selectedAnswerIndex == nil)
         }
     }
     
     private var resultView: some View {
-        VStack(spacing: 24) {
-            Text("Quiz finished!")
-                .foregroundStyle(.white)
-                .font(.title)
-                .bold()
-            
-            Text("You answered \(correctCount) out of \(questions.count) correctly.")
-                .foregroundStyle(.white)
-                .font(.title3)
-            
-            Button {
-                restart()
-            } label: {
-                Text("Play again")
+        ZStack {
+            Image(.pausePanel)
+                .resizable()
+            VStack(spacing: 24) {
+                Text("Quiz finished!")
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.accentColor)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
-            
-            Button {
-                dismiss()
-                onMainPage?()
-            } label: {
-                Text("Main page")
+                    .font(.title)
+                    .bold()
+                
+                Text("You answered \(correctCount) out of \(questions.count) correctly.")
                     .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.black.opacity(0.6))
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
+                    .font(.title3)
+                    .multilineTextAlignment(.center)
+                
+                Button {
+                    restart()
+                } label: {
+                    Image(.restartGame)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                }
+                
+                Button {
+                    dismiss()
+                    onMainPage?()
+                } label: {
+                    Image(.mainPage)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                }
+            }.padding(50)
         }
     }
     
@@ -128,18 +151,23 @@ struct QuizView: View {
             selectedAnswerIndex = index
         } label: {
             HStack {
+                Spacer()
                 Text(optionText)
                     .foregroundStyle(.white)
-                    .padding(.vertical, 10)
+                    .font(.system(size: 24, weight: .heavy, design: .monospaced))
+                    .minimumScaleFactor(0.5)
                 
                 Spacer()
             }
-            .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(isSelected ? Color.accentColor.opacity(0.8) : Color.black.opacity(0.4))
-            )
+            
+            .padding(10)
+            .overlay {
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(Color.yellow, lineWidth: 3)
+            }
+            .background(content: {
+                Color(.blue).opacity(0.6)
+            })
         }
     }
     
@@ -151,6 +179,11 @@ struct QuizView: View {
         }
         
         if isLastQuestion {
+            switch level {
+            case .easy: AchievementsStore.shared.unlock("ach1")
+            case .medium: AchievementsStore.shared.unlock("ach2")
+            case .hard: AchievementsStore.shared.unlock("ach3")
+            }
             showResult = true
         } else {
             currentIndex += 1

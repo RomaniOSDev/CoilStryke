@@ -236,6 +236,11 @@ struct MatchGameView: View {
             secondSelectedIndex = nil
             canTap = true
             if allMatched {
+                switch gridSize {
+                case .small: AchievementsStore.shared.unlock("ach4")
+                case .medium: AchievementsStore.shared.unlock("ach5")
+                case .large: AchievementsStore.shared.unlock("ach6")
+                }
                 showWin = true
             }
         } else {
