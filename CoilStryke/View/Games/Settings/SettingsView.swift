@@ -39,7 +39,7 @@ struct SettingsView: View {
                 
                 Button {
                     
-                    if let url = URL(string: "https://github.com/RomanGlavatskiy/CoilStryke/blob/main/LICENSE") {
+                    if let url = URL(string: "https://www.termsfeed.com/live/3a590d41-6590-4baa-a4ee-4ba77e92a5a7") {
                         UIApplication.shared.open(url)
                     }
                 } label: {
